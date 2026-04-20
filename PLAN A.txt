@@ -1,0 +1,757 @@
+================================================================================
+PLAN A — School HR System (Capstone)
+Roles: Employee | Super Admin
+================================================================================
+
+This document captures the functional requirements from the approved feature
+lists (HR & Employee Management, Attendance & Timekeeping, Employee
+Self-Service).
+
+--------------------------------------------------------------------------------
+1. HR & EMPLOYEE MANAGEMENT
+--------------------------------------------------------------------------------
+  1. Securely store, upload, and download employee records.
+  2. Upload and access customized files anytime.
+  3. Track employee exits with complete documentation.
+  4. Create and apply company- or department-wide policies.
+  5. Assign and monitor company assets.
+  6. Control user access and roles flexibly (RBAC).
+  7. Set multi-step approvals for requests and workflows.
+  8. Personalize the system look to match your branding (logo, colors, etc.).
+
+--------------------------------------------------------------------------------
+2. ATTENDANCE & TIMEKEEPING
+--------------------------------------------------------------------------------
+  1. Monitor employee logs live for full visibility.
+  2. Manage multiple shifts, flexible schedules, and rotations.
+  3. Record daily attendance and status (present, late, etc.).
+  4. File, review, and approve OT (overtime) and leaves easily.
+  5. Customize leave types, accruals, and rules.
+  6. Generate downloadable attendance certifications.
+  7. Document approved work-related tasks outside the office.
+  8. Automatically capture employee photos during time-in/out for verification.
+  9. Verify employee locations and restrict time-ins to approved areas
+     (geofencing).
+ 10. Connect biometric devices for automatic syncing (e.g. ZKTeco / TCVMS v3).
+     Note: Device integration should supply in/out punches only; leave types,
+     accruals, and approvals remain owned by this HR system.
+
+--------------------------------------------------------------------------------
+3. EMPLOYEE SELF-SERVICE
+--------------------------------------------------------------------------------
+  A. Employee online actions
+     - View payslips
+     - Apply for leave
+     - File OT (overtime) online
+
+  B. Automatic notifications / updates
+     - HR-related events (e.g. announcements, policy changes)
+     - Payroll-related events (e.g. payslip available)
+     - Attendance-related events (e.g. clock-in/out confirmations, leave/OT
+       request status)
+
+--------------------------------------------------------------------------------
+4. CROSS-CUTTING (from project goals — not on original screenshots)
+--------------------------------------------------------------------------------
+  - Share a documented database schema / views with the separate payroll
+    system so they can consume employee, attendance, leave, and OT data for
+    pay processing.
+  - Map each employee to the biometric/device identifier used for punch logs.
+  - Future deployment target: package HRIS as a WAR file and deploy to the
+    shared server environment where the payroll-connected system runs.
+  - Integration constraint: maintain a stable, documented schema contract
+    (tables/views + dictionary) for payroll team consumption.
+
+--------------------------------------------------------------------------------
+5. ADMIN UI LAYOUT REFERENCES (UPLOADED)
+--------------------------------------------------------------------------------
+  Initial admin dashboard layout references saved for implementation guidance:
+
+  - Dashboard top summary cards:
+    * Total Employees
+    * Present Today
+    * Late Arrivals
+    * Employees on Leave
+
+  - Main dashboard widgets:
+    * Birthdays panel (today + upcoming)
+    * Attendance status breakdown (present, late, official business, absent)
+    * Clock-in/Out panel with quick attendance view
+    * Payroll Overview chart (monthly)
+    * Overtime chart (monthly)
+
+  - Left navigation groups seen in reference layout:
+    * Dashboard (Admin Dashboard, Employee Dashboard)
+    * Branch
+    * Employees
+    * Holidays
+    * Attendance
+    * Leaves
+    * Official Business
+    * Assets Management
+    * Payroll
+    * Payslip
+    * Bank
+    * User Management
+    * Settings
+    * Reports
+
+  - Top-level admin actions in header:
+    * Add Employee
+    * Add Branches
+    * Year selector
+
+  Note: User will upload additional admin function layouts next. This section is
+  a visual baseline only and may be refined after complete admin screenshots are
+  provided.
+
+--------------------------------------------------------------------------------
+6. ADMIN UI LAYOUT REFERENCES (EMPLOYEE MODULE UPLOADED)
+--------------------------------------------------------------------------------
+  Employee module layout references captured from latest screenshots:
+
+  A. Employee List page
+    - Header actions:
+      * Export / Download
+      * Add Employee
+      * Upload Employee
+    - Summary cards:
+      * Total Employees
+      * Active Employees
+      * Inactive Employees
+      * New Joiners
+    - Tabs:
+      * Employee List
+      * Employee Archive
+    - Filters and controls:
+      * Search employees
+      * Filter by Branch
+      * Filter by Department
+      * Filter by Designation
+      * Filter by Status
+      * Sort By
+      * View mode toggles
+    - Table columns:
+      * Employee ID
+      * Name
+      * Email
+      * Department
+      * Designation
+      * Joining Date
+      * Status
+      * Action
+
+  B. Departments page
+    - Header action:
+      * Add Department
+    - Filters:
+      * Branch
+      * Status
+      * Sort By
+      * Search
+    - Table columns:
+      * Department
+      * Code
+      * No of Employees
+      * Head
+      * Branch
+      * Status
+      * Action (view/edit/delete style controls)
+
+  C. Designations page
+    - Header action:
+      * Add Designation
+    - Filters:
+      * Branch
+      * Department
+      * Status
+      * Sort By
+      * Search
+    - Table columns:
+      * Designation
+      * Branch
+      * Department
+      * Job Description
+      * No of Employees
+      * Status
+      * Action (view/edit/delete style controls)
+
+  D. Related sidebar links observed under Employees
+    - Employee List
+    - Employee Archive
+    - Departments
+    - Designations
+    - Policies
+
+  Note: This section is for UI/function mapping from reference design and will
+  be refined once remaining admin function screens are uploaded.
+
+--------------------------------------------------------------------------------
+7. ADMIN UI LAYOUT REFERENCES (ATTENDANCE + LEAVE MODULES UPLOADED)
+--------------------------------------------------------------------------------
+  Attendance and Leave admin layout references captured from latest screenshots:
+
+  A. Attendance Admin page
+    - Header actions:
+      * Export / Download
+      * Import Attendance
+    - Summary cards:
+      * Present
+      * Late Login
+      * Absent
+    - Tabs:
+      * Attendance
+      * Attendance Requests
+    - Filters:
+      * Date range
+      * Branch
+      * Department
+      * Designation
+      * Status
+      * Search
+    - Table columns:
+      * Employee
+      * Date
+      * Shift
+      * Status
+      * Clock In
+      * Break Time
+      * Clock Out
+      * Photo
+      * Location
+      * Device
+      * Late
+      * Worked Hours
+      * Action
+
+  B. Shift Management page
+    - Header actions:
+      * Assign Shift
+      * Shift List
+    - Filters:
+      * Date range (week view style)
+      * Branch
+      * Department
+      * Designation
+      * Search
+    - Schedule grid:
+      * Employee row + day columns (Mon-Sun within selected date window)
+
+  C. Overtime (Admin) page
+    - Header actions:
+      * Export / Download
+      * Upload Overtime
+    - Summary cards:
+      * Pending Count (This Month)
+      * Approved Request (This Month)
+      * Rejected (This Month)
+      * Overtime Requests (This Month)
+    - Filters:
+      * Date range
+      * Branch
+      * Department
+      * Designation
+      * Status
+      * Search
+    - Table columns:
+      * Employee
+      * Date
+      * Start & End Time
+      * Overtime Hours
+      * Photo
+      * File Attachment
+      * Offset Date
+      * Status
+      * OT Type
+      * Next Approver
+      * Last Approved By
+      * Action
+
+  D. Attendance Settings page (within Settings > App Settings)
+    - Left sub-menu observed:
+      * Company Information
+      * Attendance Settings
+      * Approval Settings
+      * Leave Type
+      * Custom Fields
+      * Overtime Settings
+      * ZKTeco Biometrics
+    - Attendance toggles/options observed:
+      * Geotagging (enable/disable)
+      * Geofencing (enable/disable)
+      * Allow Multiple Clock-Ins
+      * Require Photo Capture
+      * Allow Clock-In Rest Day
+      * Late Status Box
+      * Mobile Offline Mode
+      * Time Display Format (example: 24hr format)
+
+  E. Leaves (Admin) page
+    - Header action:
+      * Export
+    - Summary cards:
+      * Approved Leaves (This Month)
+      * Rejected Leaves (This Month)
+      * Pending Requests (This Month)
+    - Filters:
+      * Date range
+      * Leave Type
+      * Status
+      * Search
+    - Table columns:
+      * Employee
+      * Leave Type
+      * From
+      * To
+      * No of Days
+      * Status
+      * Next Approver
+      * Last Approved By
+      * Action
+
+  F. Leave Settings page
+    - Header action:
+      * Add Leave Type
+    - Existing leave types shown:
+      * Vacation Leave (toggle + Assign User)
+      * Sick Leave (toggle + Assign User)
+
+  G. Sidebar links observed under Attendance and Leaves
+    - Attendance group:
+      * Attendance (Admin)
+      * Attendance (Employee)
+      * Shift & Schedule
+      * Overtime (Admin)
+      * Overtime (Employee)
+      * Attendance Settings
+    - Leaves group:
+      * Leaves (Admin)
+      * Leave (Employee)
+      * Leave Settings
+
+  Note: Screens captured are reference templates for final capstone UI/feature
+  mapping. Functional behavior and data rules will be adapted to project scope
+  and payroll/TCVMS integration constraints.
+
+--------------------------------------------------------------------------------
+8. ADMIN UI LAYOUT REFERENCES (HOLIDAYS MODULE UPLOADED)
+--------------------------------------------------------------------------------
+  Holidays admin layout reference captured from latest screenshot:
+
+  A. Holidays page
+    - Header actions:
+      * Add Holiday
+      * Holiday Exceptions
+    - Filters:
+      * Date range
+      * Holiday Type
+      * Paid Status
+      * Status
+      * Search
+    - Table columns:
+      * Title
+      * Date
+      * Type
+      * Paid Status
+      * Status
+      * Action (edit/delete style controls)
+    - Entry behavior observed:
+      * Supports recurring holiday labels
+      * Supports non-working/special day types
+      * Shows pagination and row count
+
+  Note: This module will tie directly into attendance, OT, and payroll summaries
+  for holiday pay treatment and schedule exceptions.
+
+--------------------------------------------------------------------------------
+9. EMPLOYEE-SIDE UI LAYOUT REFERENCES (UPLOADED)
+--------------------------------------------------------------------------------
+  Employee-side layout references captured from latest screenshots:
+
+  A. Employee Dashboard
+    - Profile/info card:
+      * Employee basic info (name, designation, department)
+      * Employee ID, phone, email, reporting to, joined date
+    - Attendance details widget:
+      * Status counts (On Time, Late, Undertime, Absent)
+      * Month and year selectors
+    - Leave details widget:
+      * Total leaves, pending, approved, rejected, worked days, absents
+      * Quick action: Apply New Leave
+    - Additional widgets/panels:
+      * Monthly Attendance chart (yearly trend)
+      * Team Birthday panel
+      * Next Holiday panel
+      * Today / Next Shift quick info
+
+  B. Employee Attendance page
+    - Header action:
+      * Request Attendance
+    - Attendance session card:
+      * Current time/date
+      * Clock status (Not Clocked In)
+      * Clock-In and Clock-Out actions
+      * Production hours display
+    - Monthly summary cards:
+      * Total Hours Day
+      * Total Hours Week
+      * Total Hours Month
+      * Night Diff This Month
+      * Late This Month
+      * Undertime This Month
+    - Tabs:
+      * Attendance
+      * Attendance Requests
+    - Filters:
+      * Date range
+      * Status
+      * Search
+    - Table columns:
+      * Date
+      * Shift
+      * Clock In
+      * Status
+      * Break Time
+      * Clock Out
+      * Photo
+      * Location
+      * Device
+      * Late
+      * Production Hours
+
+  C. Employee Overtime page
+    - Header actions:
+      * Manual Overtime
+      * Clock-In Overtime
+      * Clock-Out Overtime
+    - Summary cards:
+      * Approved Request
+      * Pending Request
+      * Rejected Request
+    - Filters:
+      * Date range
+      * Status
+      * Search
+    - Table columns:
+      * Employee
+      * Date
+      * Start & End Time
+      * Overtime Hours
+      * Photo
+      * File Attachment
+      * Offset Date
+      * Approved By
+      * Status
+      * Action
+
+  D. Employee Leaves page
+    - Header actions:
+      * Export
+      * Request Leave
+    - Filters:
+      * Date range
+      * Leave Type
+      * Status
+      * Search
+    - Table columns:
+      * Leave Type
+      * From
+      * To
+      * Approved By
+      * No of Days
+      * Status
+      * Action
+
+  E. Employee-relevant Settings pages (App Settings references)
+    - Leave Type settings view:
+      * Add Leave Type action
+      * Columns: Leave Type, Leave Days (Entitle), Payment, Status, Action
+    - Custom Fields settings view (Employee-ID prefix):
+      * Add Prefix action
+      * Columns: Prefix, Remarks, Action
+    - Overtime Settings view:
+      * Require Photo Capture toggle for overtime requests
+
+  F. Sidebar links observed for employee-accessed modules
+    - Dashboard:
+      * Employee Dashboard
+    - Attendance:
+      * Attendance (Employee)
+      * Overtime (Employee)
+    - Leaves:
+      * Leave (Employee)
+
+  Note: Final role-based access for employee pages will be constrained by RBAC
+  and approval workflows defined in system design.
+
+--------------------------------------------------------------------------------
+10. TCVMS v3 SCHEDULE REFERENCES (MIGRATION TO HRIS) — TYPE 1 UPLOADED
+--------------------------------------------------------------------------------
+  Context:
+  - User will eventually remove direct scheduling management from TCVMS v3.
+  - HRIS will become the primary system for shift/schedule configuration.
+  - TCVMS remains attendance source for in/out logs integration.
+
+  Type 1 schedule received:
+  - Schedule Name: Full Time Non-Faculty
+  - Work Schedule: Weekly
+  - Includes weekday/day-type grid and per-day timing fields.
+
+  Captured schedule behavior from screenshots:
+  A. Clocking Time tab
+    - Weekday rows with day type (Workday / Restday)
+    - Standard full-time non-faculty pattern shown:
+      * Monday-Friday: Workday
+      * Saturday-Sunday: Restday
+    - Time slots available per day:
+      * In, Break, Resume, Out, OT, Done
+    - Supports copy row action and autofill workday time.
+    - Grace period setting observed (example: 15 minutes).
+    - Per-column rounding controls and flexible break-time options present.
+
+  B. General tab
+    - Early-time and overtime differential controls.
+    - Minimum minutes required to qualify for overtime.
+    - Maximum overtime hours claimable.
+    - Overtime treatment toggles for rest day, off day, and holiday.
+
+  C. Rounding tab
+    - Work time and OT rounding configuration.
+    - First/last rounding time ranges and recommended rounding behavior.
+
+  D. Break Time tab
+    - Optional lunch/break deduction controls.
+    - Auto break-rule option.
+    - Overtime-hour deduction from break-time settings.
+
+  E. Overtime tab
+    - Late-in / early-out treatment logic and deduction rules.
+    - Option to classify work time as OT vs Work Time in specific columns.
+
+  Implementation note for HRIS migration:
+  - HRIS must store these schedule-rule dimensions independently from punch logs
+    so attendance computation is deterministic and auditable for payroll handoff.
+
+  Status:
+  - Type 1 schedule is recorded.
+  - Waiting for additional schedule types from user.
+
+  -------------------------------------------------------------------------------
+  Type 2 schedule received:
+  - Schedule Name: Full Time Faculty
+  - Work Schedule: Weekly
+  - Includes weekday/day-type grid and per-day timing fields.
+
+  Captured schedule behavior from screenshots:
+  A. Clocking Time tab
+    - Weekday rows with day type (Workday / Restday)
+    - Standard full-time faculty pattern shown:
+      * Monday-Friday: Workday
+      * Saturday-Sunday: Restday
+    - Time slots available per day:
+      * In, Break, Resume, Out, OT, Done
+    - Typical weekday timing shown:
+      * In: 07:00 AM
+      * Out: 06:00 PM
+      * Break/Resume configurable
+    - Supports copy row action and autofill workday time.
+    - Flexible break-time minutes observed (example: 60).
+
+  B. Clocking Range tab
+    - Per-column controls for replacing with latest clocking values.
+    - Device/day enablement filters for ingest behavior.
+    - Configurable enable/disable for employee in/out records.
+
+  C. General tab
+    - Work time recorded in OT/Done column can be interpreted as OT or Work Time.
+    - Late-in and early-out deduction/classification rules.
+
+  D. Rounding tab
+    - Work time, OT, and short-time rounding settings.
+    - First/last rounding time ranges with recommended options.
+
+  E. Break Time tab
+    - Optional auto break-rule behavior.
+    - Compulsory break option.
+    - Break-time deduction from overtime with thresholds
+      (example values shown: deduct 1.00 if overtime exceeded 2.00).
+
+  F. Overtime tab
+    - Overtime qualification settings (minimum minutes, max claimable hours).
+    - Overtime treatment toggles for rest day, off day, and holiday.
+    - Options to exclude short time from overtime treatment.
+
+  Status update:
+  - Type 1 (Full Time Non-Faculty) recorded.
+  - Type 2 (Full Time Faculty) recorded.
+  - Waiting for next schedule types from user.
+
+  -------------------------------------------------------------------------------
+  Type 3 schedule received:
+  - Schedule Name: Flexi Faculty
+  - Work Schedule: Flexi
+  - Includes multi-slot daily clocking and flexi-specific controls.
+
+  Captured schedule behavior from screenshots:
+  A. Clocking Time tab
+    - Weekday/day-type table (Workday and Restday rows).
+    - Multiple in/out slot pairs are available per day (not just one pair),
+      matching flexi behavior.
+    - Monday-Friday set as Workday; Saturday-Sunday set as Restday.
+    - Supports copy-row operation and per-column rounding selectors.
+    - Flexible break-time minutes field is present.
+    - Device/day enablement controls are present for attendance ingestion.
+
+  B. General tab
+    - Option to capture first and last records as attendance.
+    - Maximum allowed "in/out clocking pairs" for flexi schedule
+      (value shown example: 3).
+    - Option to enable/disable employee-defined in/out records.
+    - Option to enable/disable employee-defined work code for job costing.
+    - Same-day and next-day boundary controls:
+      * max work hours considered same work day
+      * separation hours between out clocking and next in clocking
+      * last log-out time considered as same day
+    - Double-punch tolerance window setting.
+
+  C. Rounding tab
+    - Work time, OT, and short-time rounding configuration.
+    - First/last rounding ranges with rounding targets.
+
+  D. Break Time tab
+    - Flexi-focused break logic including:
+      * Ignore break time option
+      * Auto add break rule options
+      * Exclude/limit lunch/dinner handling
+      * Automatic deduction if total hours exceed thresholds
+      * Optional automatic time addition after threshold
+    - Distinct break deduction fields for overtime and flexi work hour.
+
+  E. Overtime tab
+    - Flexi-specific overtime baseline fields:
+      * overtime if total flexi work hour exceeds work hour of X
+      * differential overtime threshold
+      * minimum minutes to qualify OT
+      * maximum overtime claimable (example shown: 24.00)
+    - OT treatment toggles for rest day, off day, holiday.
+
+  Status update:
+  - Type 1 (Full Time Non-Faculty) recorded.
+  - Type 2 (Full Time Faculty) recorded.
+  - Type 3 (Flexi Faculty) recorded.
+  - Waiting for next schedule types from user.
+
+--------------------------------------------------------------------------------
+11. LEAVE TYPE MASTER LIST (TO INTEGRATE)
+--------------------------------------------------------------------------------
+  Source: User-provided reference table screenshot.
+  These leave types should be available in HRIS leave configuration and workflows.
+
+  1) SL — Sick Leave
+     - Description: Used for medical reasons.
+     - Rule note shown: Usually requires medical certificate upload if over 2 days.
+
+  2) VL — Vacation Leave
+     - Description: Used for personal time off.
+     - Rule note shown: Must be filed at least 3-5 days in advance.
+
+  3) LWOP — Leave Without Pay
+     - Description: If employee has no VL/SL credits left, they file LWOP.
+
+  4) ML — Maternity Leave
+     - Description: 105 days paid leave for female employees under Expanded
+       Maternity Leave Law.
+
+  5) PL — Paternity Leave
+     - Description: 7 days paid leave for married male employees for delivery or
+       miscarriage of legitimate spouse.
+
+  6) SPL — Solo Parent Leave
+     - Description: 7 days paid leave granted to recognized solo parents.
+
+  7) SBL — Sabbatical Leave
+     - Description: Paid leave for research, writing, professional development;
+       usually after specific years of continuous service.
+
+  8) STL — Study / Exam Leave
+     - Description: Paid short-term leave for academic seminars, thesis defense,
+       or professional board exams.
+
+  9) SBL (special) — Special Leave Benefit
+     - Description: For women; up to 2 months paid leave with full pay under
+       Magna Carta of Women (RA 9710) for gynecological surgery.
+     - Integration note: Rename code in HRIS to avoid collision with Sabbatical
+       Leave code (both shown as SBL in source table).
+
+ 10) BL — Bereavement Leave
+     - Description: 3-5 days paid leave due to death of immediate family member.
+
+ 11) EL — Emergency / Calamity Leave
+     - Description: 2-3 days paid leave during typhoons, severe flooding, or
+       sudden unforeseen emergencies.
+
+  Implementation notes:
+  - Add these as seed leave types in Leave Settings.
+  - Keep code, name, default paid/unpaid flag, default days, and approval rule.
+  - Support attachment requirement by leave type (e.g., medical certificate).
+  - Support advance filing constraints by leave type (e.g., VL 3-5 days).
+
+--------------------------------------------------------------------------------
+12. TCVMS ATTENDANCE SHEET SAMPLE (PAYROLL CYCLE VIEW)
+--------------------------------------------------------------------------------
+  Source: User-provided Attendance Sheet screenshot (Last Payroll Cycle range).
+  Purpose: Baseline reference for attendance import and payroll-facing summaries.
+
+  Observed filters/controls:
+  - Date range selector (example: Last Payroll Cycle)
+  - User filter
+  - Day Type filter
+  - Optional visibility/flags:
+    * Total
+    * Original Clocking
+    * Short
+    * Late In
+    * Early Out
+    * Extend Break
+    * Absent
+    * Overtime
+    * On Leave
+    * Miss Punch
+
+  Observed attendance sheet columns:
+  - Date
+  - User ID
+  - Name
+  - Sche (Schedule)
+  - Day Type
+  - In
+  - Break
+  - Resume
+  - Out
+  - OT
+  - Done
+  - Work
+  - Overtime
+  - Short
+  - Leave Type
+  - Leave Hour
+  - Work Code
+
+  Interpretation notes for HRIS integration:
+  - Raw punches to ingest from TCVMS: In/Out and related punch timestamps only.
+  - Derived metrics to compute/store in HRIS attendance summary:
+    * worked hours
+    * short/undertime
+    * overtime hours
+    * late/early-out flags
+    * day type classification
+  - Leave fields shown in attendance view (Leave Type/Leave Hour) should be
+    sourced from HRIS leave module (system of record), then reflected in
+    attendance reporting.
+  - Preserve mapping to schedule identifier (`Sche`) for auditability.
+  - This layout aligns with future payroll handoff views for attendance + leave
+    + OT period summaries.
+
+================================================================================
+END OF PLAN A
+================================================================================
