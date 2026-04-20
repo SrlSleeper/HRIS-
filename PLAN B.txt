@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ================================================================================
 PLAN B — Implementation Roadmap (Spring Boot + Thymeleaf + JPA + MySQL)
 Project: School HR System Capstone
@@ -299,3 +300,306 @@ DEFINITION OF DONE (MVP PHASE 1)
 ================================================================================
 END OF PLAN B
 ================================================================================
+=======
+================================================================================
+PLAN B — Implementation Roadmap (Spring Boot + Thymeleaf + JPA + MySQL)
+Project: School HR System Capstone
+Stack: Java, Spring Boot, Spring Security (session), Thymeleaf, JavaScript, JPA
+================================================================================
+
+GOAL
+Build a working HRIS in phases, with Phase 1 focused on Core HR + Employee
+Management (MVP), while preparing architecture for attendance, leave/OT, and
+payroll data handoff.
+
+Deployment and integration constraint (user requirement):
+  - System must be convertible to WAR packaging for future deployment to the
+    shared server environment connected with payroll.
+  - Schema/data contract must be shared and maintained for payroll team usage.
+
+--------------------------------------------------------------------------------
+0) PROJECT BASELINE (Day 1-2)
+--------------------------------------------------------------------------------
+Deliverables:
+  - Clean project structure and coding conventions.
+  - Environment profiles: dev/test/prod.
+  - Working local MySQL connection.
+  - Base layout template (header/sidebar/footer) for Thymeleaf.
+
+Tasks:
+  1. Configure application profiles and DB settings.
+  1.1 Prepare packaging profile for future WAR deployment (even if JAR is used
+       during active development).
+  2. Add migration tool (Flyway recommended).
+  3. Add global exception handling + basic audit fields convention.
+  4. Create reusable Thymeleaf fragments:
+     - layout/main
+     - fragments/sidebar
+     - fragments/topbar
+     - fragments/alerts
+
+Acceptance:
+  - App starts with MySQL.
+  - Migrations run successfully.
+  - Shared layout renders.
+  - WAR packaging path is documented and testable.
+
+--------------------------------------------------------------------------------
+1) SECURITY + RBAC FOUNDATION (Week 1)
+--------------------------------------------------------------------------------
+Chosen approach: Spring Security with server-side sessions.
+
+Roles:
+  - SUPER_ADMIN
+  - HR_ADMIN
+  - EMPLOYEE
+
+Deliverables:
+  - Login/logout flow.
+  - Role-based route protection.
+  - Seed users and roles.
+
+Tasks:
+  1. Implement entities:
+     - users
+     - roles
+     - user_roles
+  2. Build authentication:
+     - custom UserDetailsService
+     - password encoder (BCrypt)
+     - security config with role-based URL rules
+  3. Add session timeout and remember-me (optional for capstone).
+  4. Add access denied page and unauthorized route handling.
+
+Acceptance:
+  - SUPER_ADMIN can access admin pages.
+  - EMPLOYEE only sees employee pages.
+  - Unauthorized routes are blocked.
+
+--------------------------------------------------------------------------------
+2) CORE MASTER DATA (Week 2)
+--------------------------------------------------------------------------------
+MVP module focus from your decision: Core HR + Employee Management.
+
+Deliverables:
+  - Branch, Department, Designation, Policy management.
+  - CRUD screens aligned with uploaded UI references.
+
+Tables:
+  - branches
+  - departments
+  - designations
+  - policies
+
+Tasks:
+  1. Create entities + repositories + services.
+  2. Build admin CRUD pages:
+     - list, create, edit, archive/deactivate
+  3. Add server-side validation and unique constraints:
+     - branch code unique
+     - department code unique
+     - designation name per department unique
+  4. Add filters/search/sort/pagination.
+
+Acceptance:
+  - Admin can manage all master records via UI.
+  - Pagination/filtering works.
+  - Validation errors are user-friendly.
+
+--------------------------------------------------------------------------------
+3) EMPLOYEE MANAGEMENT (Week 3)
+--------------------------------------------------------------------------------
+Deliverables:
+  - Employee profile lifecycle from creation to status updates.
+  - Employee list and archive views.
+  - Upload/download employee files.
+
+Tables:
+  - employees
+  - employee_files
+  - employee_status_history
+  - employee_assets (basic placeholder if full assets not yet built)
+
+Tasks:
+  1. Build employee onboarding form:
+     - personal details
+     - employment details
+     - branch/department/designation mapping
+     - biometric code mapping field (for future TCVMS link)
+  2. Build Employee List UI with filters from your references.
+  3. Implement archive/inactive status handling.
+  4. Implement secure file upload/download with metadata.
+  5. Implement employee dashboard basics (read-only profile summary).
+
+Acceptance:
+  - Admin can add/edit/archive employees.
+  - Employee records searchable/filterable.
+  - Files upload/download securely.
+
+--------------------------------------------------------------------------------
+4) WORKFLOWS + APPROVAL FOUNDATION (Week 4)
+--------------------------------------------------------------------------------
+Deliverables:
+  - Generic approval flow engine (simple version).
+  - Request state machine for future leave/OT use.
+
+Tables:
+  - approval_workflows
+  - approval_steps
+  - approval_transactions
+  - approval_actions
+
+Tasks:
+  1. Define generic statuses:
+     - DRAFT, SUBMITTED, PENDING, APPROVED, REJECTED, CANCELLED
+  2. Implement multi-step approver assignment by branch/department.
+  3. Build basic approval inbox page for admins.
+  4. Add notifications (in-app first; email optional).
+
+Acceptance:
+  - Requests move through multi-step approvals.
+  - Audit trail logs who approved/rejected and when.
+
+--------------------------------------------------------------------------------
+5) PAYROLL HANDOFF CONTRACT (Week 5)
+--------------------------------------------------------------------------------
+Requirement: Share schema/data contract with separate payroll system.
+
+Deliverables:
+  - Payroll integration SQL contract package.
+  - Read-only views + sample data extract.
+  - Data dictionary document.
+
+Core handoff views:
+  - v_payroll_employee_master
+  - v_payroll_attendance_summary (future population when attendance complete)
+  - v_payroll_leave_summary (future population when leave complete)
+  - v_payroll_ot_summary (future population when OT complete)
+
+Tasks:
+  1. Finalize employee identifiers:
+     - employee_id (HR internal)
+     - payroll_employee_code (shared)
+     - biometric_code (for TCVMS mapping)
+  2. Create view definitions and naming/versioning policy.
+  3. Produce handoff artifacts:
+     - ERD
+     - SQL scripts
+     - column dictionary
+     - sample extract CSV for one period
+
+Acceptance:
+  - Payroll team can query agreed views.
+  - No ambiguity in field definitions and date boundaries.
+
+--------------------------------------------------------------------------------
+6) PHASE 2 (AFTER MVP): ATTENDANCE + LEAVE + OT (Week 6+)
+--------------------------------------------------------------------------------
+This phase uses your already-saved UI layouts as direct implementation guide.
+
+A) Attendance
+  - Integrate TCVMS v3 via scheduled pull.
+  - Ingest IN/OUT punches only.
+  - Do NOT use TCVMS for leave logic.
+  - Build attendance daily summary + status computation.
+
+B) Leave
+  - Leave types, entitlements/accrual, request + approval.
+  - Leave ledger that payroll can consume.
+
+C) Overtime
+  - OT request + approval + offset date handling.
+  - OT ledger with approved-only exposure to payroll views.
+
+--------------------------------------------------------------------------------
+DATABASE STARTER SCHEMA (MVP CORE)
+--------------------------------------------------------------------------------
+Identity and Access:
+  - users(id, username, password_hash, active, created_at, updated_at)
+  - roles(id, code, name)
+  - user_roles(user_id, role_id)
+
+Org Structure:
+  - branches(id, code, name, status)
+  - departments(id, code, name, branch_id, head_employee_id, status)
+  - designations(id, name, department_id, description, status)
+
+Employees:
+  - employees(
+      id, employee_code, payroll_employee_code, biometric_code,
+      first_name, last_name, email, phone,
+      branch_id, department_id, designation_id,
+      join_date, employment_status, reporting_to, created_at, updated_at
+    )
+  - employee_files(id, employee_id, file_name, file_path, file_type, uploaded_at)
+  - employee_status_history(id, employee_id, status, remarks, changed_at, changed_by)
+
+Policies:
+  - policies(id, title, scope_type, scope_id, content, status, effective_date)
+
+--------------------------------------------------------------------------------
+SUGGESTED PACKAGE STRUCTURE
+--------------------------------------------------------------------------------
+com.hrsystem.com.capstone.hris
+  - config
+  - security
+  - common (exceptions, utils, constants)
+  - modules
+      - auth
+      - users
+      - branches
+      - departments
+      - designations
+      - employees
+      - policies
+      - approvals
+      - payroll
+
+For each module:
+  - controller
+  - service
+  - repository
+  - entity
+  - dto
+  - mapper
+
+--------------------------------------------------------------------------------
+UI BUILD ORDER (THYMELEAF)
+--------------------------------------------------------------------------------
+  1. Login + dashboard shell
+  2. Branch list/form
+  3. Department list/form
+  4. Designation list/form
+  5. Employee list + create/edit + archive
+  6. Policy list/form
+  7. Approval inbox
+  8. Employee dashboard
+
+--------------------------------------------------------------------------------
+TEST STRATEGY (MINIMUM CAPSTONE QUALITY)
+--------------------------------------------------------------------------------
+  - Unit tests: service layer business rules.
+  - Integration tests: repository + key controller routes.
+  - Security tests: role-restricted endpoints.
+  - Smoke tests: application context + critical pages.
+
+Quality checks:
+  - No failing migrations.
+  - No hardcoded credentials.
+  - Validation and error handling on all forms.
+
+--------------------------------------------------------------------------------
+DEFINITION OF DONE (MVP PHASE 1)
+--------------------------------------------------------------------------------
+  - Secure login with role-based access.
+  - Full CRUD for branch/department/designation/employee/policy.
+  - Employee archive and file management.
+  - Multi-step approval foundation works.
+  - Payroll handoff package delivered (employee-focused + placeholders ready for
+    attendance/leave/OT summaries in next phase).
+  - Demo-ready UI aligned with uploaded layout references.
+
+================================================================================
+END OF PLAN B
+================================================================================
+>>>>>>> dfb12853e5403dd07243fb64f74527f38e76569d
