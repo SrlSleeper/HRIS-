@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit ? 'Edit Branch' : 'Add Branch'}"></title>
+    <style>
+        label { display: block; margin-top: 0.75rem; }
+        input[type=text] { width: 320px; padding: 0.4rem; }
+        .err { color: #b00020; }
+    </style>
+</head>
+<body>
+<h1 th:text="${isEdit ? 'Edit Branch' : 'Add Branch'}"></h1>
+<p><a th:href="@{/admin/branches}">Back to list</a></p>
+
+<p class="err" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/admin/branches}" th:object="${branch}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Code
+        <input type="text" th:field="*{code}" required maxlength="30">
+    </label>
+    <label>Name
+        <input type="text" th:field="*{name}" required maxlength="120">
+    </label>
+    <label>
+        <input type="checkbox" th:field="*{active}"> Active
+    </label>
+    <button type="submit">Save Branch</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRIS Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        .box { max-width: 420px; margin: 3rem auto; border: 1px solid #ddd; padding: 1.5rem; border-radius: 8px; }
+        label { display: block; margin-top: 0.75rem; }
+        input { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+        button { margin-top: 1rem; width: 100%; padding: 0.6rem; }
+        .msg { margin-top: 1rem; color: #b00020; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>HRIS Login</h2>
+    <form th:action="@{/login}" method="post">
+        <label>Username
+            <input type="text" name="username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Sign In</button>
+    </form>
+    <p class="msg" th:if="${param.error}">Invalid username or password.</p>
+    <p class="msg" th:if="${param.logout}">You have been logged out.</p>
+    <p class="msg" th:if="${param.denied}">Access denied for this resource.</p>
+</div>
+</body>
+</html>

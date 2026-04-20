@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+        .msg { color: #00695c; }
+        .err { color: #b00020; }
+    </style>
+</head>
+<body>
+<h1>Branch Management</h1>
+<p><a th:href="@{/admin/dashboard}">Back to Dashboard</a></p>
+
+<p class="msg" th:if="${success}" th:text="${success}"></p>
+<p class="err" th:if="${error}" th:text="${error}"></p>
+
+<p><a th:href="@{/admin/branches/new}">Add Branch</a></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="branch : ${branches}">
+        <td th:text="${branch.id}"></td>
+        <td th:text="${branch.code}"></td>
+        <td th:text="${branch.name}"></td>
+        <td th:text="${branch.active ? 'Active' : 'Inactive'}"></td>
+        <td>
+            <a th:href="@{|/admin/branches/${branch.id}/edit|}">Edit</a>
+            <form th:action="@{|/admin/branches/${branch.id}/toggle|}" method="post" style="display:inline;">
+                <button type="submit" th:text="${branch.active ? 'Deactivate' : 'Activate'}"></button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
